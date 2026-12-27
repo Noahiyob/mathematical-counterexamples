@@ -136,7 +136,7 @@ if __name__ == "__main__":
 
 ## Prior work and limitations
 
-The earlier fixed-direction question in v1, Problem 5.3, was already refuted by the path/star pair. See [trureturing's prior result](https://the-omega-institute.github.io/trureturing-mdbook/Problems/mukherjee-ray-2026-ordered-connected-forcing-crossing.html) and [its registration #31033](https://github.com/the-omega-institute/trureturing/issues/31033). That report explicitly leaves the exchange-permitted variant outside the prior result; the path/star example does admit a crossing after exchanging the pair. Thus this note concerns a strictly stronger property, not the already-settled fixed-direction statement.
+The earlier fixed-direction question in v1, Problem 5.3, was already refuted by the path/star pair. See [trureturing's prior result](https://the-omega-institute.github.io/trureturing-mdbook/Problems/mukherjee-ray-2026-ordered-connected-forcing-crossing.html) and [its registration #31033](https://github.com/the-omega-institute/trureturing/issues/31033). That report explicitly leaves the exchange-permitted variant outside the prior result; the path/star example does admit a crossing after exchanging the pair. Thus this note gives a strictly stronger refutation: it disproves even the weaker, orientation-independent property, rather than only the already-settled fixed-direction statement.
 
 A bounded search of the current preprint, relevant web literature, and public prior project records located no earlier example of this stronger failure. Worldwide priority is not established, and the note has not been peer-reviewed. Problem 6.7(3) is a broad research question; this result addresses its universal single-crossing interpretation, not the full classification requested there.
 
