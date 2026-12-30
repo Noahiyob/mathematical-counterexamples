@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bp}{\boxplus_n}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\title{The finite free $\ell^p$ Stam inequality for oppositely skewed polynomials}
+\author{Noah Iyob}
+\date{30 December 2026. Draft, not peer reviewed}
+\subjclass[2020]{Primary 26C10; Secondary 46L54, 94A17}
+\keywords{finite free convolution, Stam inequality, score vector, von Bahr--Esseen inequality}
+\begin{document}
+\begin{abstract}
+Hashemi conjectured an $\ell^p$ version, $1<p\le2$, of the finite free Stam inequality of Garza-Vargas, Srivastava and Stier. We prove it in every degree if the score vectors of the two polynomials are skewed in opposite directions. This includes all pairs in which one polynomial has a root set symmetric about its mean, and all mirror pairs. For arbitrary pairs we prove the inequality up to an explicit factor that does not depend on the degree and tends to $1$ as $p\to2$. We also show that for every $p\in(1,2)$ the linear contraction estimate behind these results fails for general centred vectors in all large degrees. So a proof of the full conjecture must use more about score vectors.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $f$ be a monic real-rooted polynomial of degree $n\ge2$ with simple roots $\alpha_1<\dots<\alpha_n$. Its score vector is $s(\alpha)_i=\sum_{j\ne i}(\alpha_i-\alpha_j)^{-1}$. Its entries sum to $0$. Put $\Phi_p(f)=\sum_i|s(\alpha)_i|^p$, and let $\bp$ be the finite free additive convolution \cite{MSS}.
+
+\begin{conjecture}[Hashemi {\cite[Conjecture~5.2]{H}}]\label{conj}
+For $1<p\le2$ and all such $f,g$,
+\begin{equation}\label{stam}
+\Phi_p(f\bp g)^{-1/(p-1)}\ge\Phi_p(f)^{-1/(p-1)}+\Phi_p(g)^{-1/(p-1)} .
+\end{equation}
+\end{conjecture}
+For $p=2$ this is a theorem \cite{GVSS}. For $p>2$ it is false \cite{H}. For $p<2$ it is known for $n\le3$ \cite{Sbt,Sch}.
+
+For $t>0$ let $\kappa_t(r)=\max(-t,\min(t,r))$. We call $f$ \emph{positively skewed} if $\sum_i\kappa_t(s(\alpha)_i)\ge0$ for all $t>0$, and \emph{negatively skewed} if $\le0$ holds for all $t>0$. These notions do not change if $f$ is translated or dilated by a positive factor. The reflection $(-1)^nf(-x)$ exchanges them. A polynomial whose root set is symmetric about its mean is both.
+
+\begin{theorem}\label{A}
+Let $1<p\le2$ and $n\ge2$. Inequality \eqref{stam} holds in each of the following cases.
+\begin{enumerate}
+\item One of $f,g$ is positively skewed and the other negatively skewed.
+\item The root set of $f$ or of $g$ is symmetric about its mean.
+\item $g(x)=(-1)^nf(c-x)$ for some $c\in\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{B}
+Let $1<p\le2$, $n\ge2$ and $K_p=1+\min\{p-1,\,1-\tfrac p2\}$. For all monic real-rooted $f,g$ of degree $n$ with simple roots,
+\[
+\Phi_p(f\bp g)^{-1/(p-1)}\ge K_p^{-1/(p-1)}\bigl(\Phi_p(f)^{-1/(p-1)}+\Phi_p(g)^{-1/(p-1)}\bigr).
+\]
+\end{theorem}
+We have $K_p\le\frac43$. The factor $K_p^{-1/(p-1)}$ tends to $1$ as $p\to2$. The factor $\frac12$ is trivial, because $\Phi_p(f\bp g)\le\min(\Phi_p(f),\Phi_p(g))$ by Fact (F1), (F2) below and convexity. Theorem~\ref{B} improves on it if and only if $2-\frac p2<2^{p-1}$, that is, for $p>1.386\ldots$.
+
+\begin{remark}
+In degree $3$ every polynomial is positively or negatively skewed. If the gaps satisfy $\alpha_2-\alpha_1\le\alpha_3-\alpha_2$, then $s_1<0\le s_2$ and $s_3>0$, and $\kappa_t(s_2)+\kappa_t(s_3)\ge\kappa_t(s_2+s_3)=\kappa_t(-s_1)$. In higher degrees there are polynomials that are neither.
+\end{remark}
+
+\section{Proofs}
+Let $\gamma$ be the ordered root vector of $f\bp g$ as a function of $\alpha,\beta$, and let $E=\partial\gamma/\partial\alpha$ and $F=\partial\gamma/\partial\beta$. We use three facts from \cite{GVSS}.
+\begin{itemize}
+\item[(F1)] $E$ and $F$ are doubly stochastic \cite[Lemma~3.4]{GVSS}.
+\item[(F2)] $s(\gamma)=E\,s(\alpha)=F\,s(\beta)$.
+\item[(F3)] $\|Eu+Fv\|_2^2\le\|u\|_2^2+\|v\|_2^2$ if $\sum u_i=\sum v_i=0$ \cite[Proposition~5.3]{GVSS}.
+\end{itemize}
+The case $p=2$ of both theorems is \cite{GVSS}. Let $1<p<2$.
+
+\begin{lemma}\label{mean}
+Let $w,w'\in\R^n$ have means $a,b$. Then $\|Ew+Fw'\|_2^2\le\|w\|_2^2+\|w'\|_2^2+2nab$.
+\end{lemma}
+\begin{proof}
+Write $w=w_0+a\one$ and $w'=w_0'+b\one$. By (F1), $Ew+Fw'=(Ew_0+Fw_0')+(a+b)\one$, and the first vector is orthogonal to $\one$. By (F3) the left side is at most $\|w_0\|_2^2+\|w_0'\|_2^2+n(a+b)^2$, which equals the right side.
+\end{proof}
+
+For $t>0$ let
+\[
+H_t(r)=\min_{y\in\R}\bigl((r-y)^2+2t|y|\bigr)=\begin{cases}r^2,&|r|\le t,\\2t|r|-t^2,&|r|\ge t.\end{cases}
+\]
+The minimum is attained at $r-y=\kappa_t(r)$. Direct integration gives, for $r\in\R$,
+\begin{align}
+\int_0^\infty H_t(r)\,t^{p-3}\,dt&=C_p|r|^p,& C_p&=\frac{2}{p(p-1)(2-p)},\label{i1}\\
+\int_0^\infty\kappa_t(r)^2\,t^{p-3}\,dt&=\frac{2}{p(2-p)}|r|^p,\label{i2}\\
+\int_0^\infty t\,|r-\kappa_t(r)|\,t^{p-3}\,dt&=\frac1{p(p-1)}|r|^p.\label{i3}
+\end{align}
+Since $H_t(r)=\kappa_t(r)^2+2t|r-\kappa_t(r)|$, \eqref{i1} is \eqref{i2} plus twice \eqref{i3}.
+
+\begin{proposition}\label{level}
+Let $u,v\in\R^n$ and let $a_t,b_t$ be the means of the vectors $\kappa_t(u),\kappa_t(v)$. Then
+\[
+\sum_iH_t\bigl((Eu+Fv)_i\bigr)\le\sum_iH_t(u_i)+\sum_iH_t(v_i)+2n\,a_tb_t .
+\]
+\end{proposition}
+\begin{proof}
+Put $y=u-\kappa_t(u)$ and $y'=v-\kappa_t(v)$. Use the $i$-th entry of $Ey+Fy'$ as competitor in the definition of $H_t((Eu+Fv)_i)$. This gives
+\[
+\sum_iH_t\bigl((Eu+Fv)_i\bigr)\le\|E\kappa_t(u)+F\kappa_t(v)\|_2^2+2t\|Ey+Fy'\|_1 .
+\]
+By (F1), $\|Ey+Fy'\|_1\le\|y\|_1+\|y'\|_1$. Apply Lemma~\ref{mean} to the first term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+Fix $\lambda\in(0,1)$ and put $u=\lambda s(\alpha)$, $v=(1-\lambda)s(\beta)$. By (F2), $Eu+Fv=s(\gamma)$. If
+\begin{equation}\label{sign}
+a_tb_t\le0\quad\text{for all }t>0,
+\end{equation}
+then Proposition~\ref{level}, integrated against $t^{p-3}dt$, and \eqref{i1} give
+\begin{equation}\label{lin}
+\Phi_p(f\bp g)\le\lambda^p\Phi_p(f)+(1-\lambda)^p\Phi_p(g).
+\end{equation}
+For $X,Y>0$ the minimum of $\lambda^pX+(1-\lambda)^pY$ over $\lambda\in(0,1)$ is $\bigl(X^{-1/(p-1)}+Y^{-1/(p-1)}\bigr)^{-(p-1)}$. So \eqref{stam} follows if \eqref{sign} holds for the minimizing $\lambda$.
+
+In case (1), \eqref{sign} holds for every $\lambda$, because $\kappa_t(\lambda r)=\lambda\kappa_{t/\lambda}(r)$. In case (2) one of $a_t,b_t$ is $0$, because $\kappa_t$ is odd and the score vector of a polynomial with symmetric root set is antisymmetric. In case (3), $\Phi_p(f)=\Phi_p(g)$ and the minimizer is $\lambda=\frac12$. The entries of $v$ are then those of $-u$ in reversed order, so $b_t=-a_t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+Use the same $u,v$. They have mean $0$. By Proposition~\ref{level} and $2a_tb_t\le a_t^2+b_t^2$ it suffices to bound $n\int_0^\infty a_t^2t^{p-3}dt$ by $(K_p-1)C_p\sum_i|u_i|^p$, and similarly for $v$. We bound $na_t^2$ in two ways. First, $na_t^2\le\sum_i\kappa_t(u_i)^2$ by the Cauchy--Schwarz inequality. By \eqref{i2} the integral is at most $\frac{2}{p(2-p)}\sum|u_i|^p=(p-1)C_p\sum|u_i|^p$. Second, $u$ has mean $0$, so $-a_t$ is the mean of $u-\kappa_t(u)$, and $n|a_t|\le\sum_i|u_i-\kappa_t(u_i)|$. Also $|a_t|\le t$. So $na_t^2\le t\sum_i|u_i-\kappa_t(u_i)|$. By \eqref{i3} the integral is at most $\frac1{p(p-1)}\sum|u_i|^p=\frac{2-p}2C_p\sum|u_i|^p$. Hence \eqref{lin} holds with the factor $K_p$ on the right side. Now minimize over $\lambda$.
+\end{proof}
+
+\section{The linear estimate fails for every $p\in(1,2)$}
+The proof of \eqref{lin} uses only (F1)--(F3). It would prove Conjecture~\ref{conj} if
+\begin{equation}\label{vbe}
+\|Eu+Fv\|_p^p\le\|u\|_p^p+\|v\|_p^p\qquad\text{whenever }\textstyle\sum u_i=\sum v_i=0 .
+\end{equation}
+Schubert \cite[Remark on the case $n=4$]{Sbt} asked whether this holds for all pairs of doubly stochastic matrices for which (F3) holds. For $p=\frac32$ and $n=16$ a violation, by the vectors used below, was recorded earlier in \cite{SC}.
+
+\begin{proposition}\label{fail}
+For every $p\in(1,2)$ there is $n_0(p)$ such that for every $n\ge n_0(p)$ some pair $E,F$ of Jacobian matrices of $\bp$ violates \eqref{vbe}.
+\end{proposition}
+\begin{proof}
+Let $\alpha=\beta=(-1,\dots,-1,n-1)$, so $f=(x+1)^{n-1}(x-n+1)$. The coefficient formula for $\bp$ gives
+\[
+f\bp f=(x+2)^{n-2}\bigl((x-n+2)^2-n\bigr).
+\]
+Let $\gamma$ be the root vector of $f\bp f$. Convexity of $x\mapsto x^p$ and the mean value theorem give, for $n\ge5$,
+\begin{align*}
+\|\gamma\|_p^p-2\|\alpha\|_p^p
+&\ge2(n-2)^p+(n-2)2^p-2(n-1)^p-2(n-1)\\
+&\ge(2^p-2)n-2p(n-1)^{p-1}-2^{p+1}+2 .
+\end{align*}
+As $p-1<1$, this is positive for all large $n$. Now approximate $\alpha$ by centred vectors $\alpha'$ with simple roots. The map $(\alpha,\beta)\mapsto\gamma$ is continuous and homogeneous of degree $1$. So $E\alpha'+F\alpha'=\gamma'$ by Euler's formula, and $\gamma'\to\gamma$. Hence \eqref{vbe} fails for $u=v=\alpha'$ when $\alpha'$ is close to $\alpha$.
+\end{proof}
+By Theorem~\ref{B} (its proof applies to all centred $u,v$), \eqref{vbe} is true with the factor $K_p$ on the right. In floating point the family above violates \eqref{vbe} from $n=14$ on for $p=\frac32$, and the largest ratio in the family is about $1.028$, compared with $K_{3/2}=1.25$. The vectors in the proof are not proportional to score vectors of $\alpha',\beta'$, and we know no counterexample to Conjecture~\ref{conj}.
+
+\section{Remarks}
+\begin{remark}
+The method is an $\ell^1$--$\ell^2$ interpolation argument with $K$-functionals. It is the counterpart of the classical fact that $\mathbb E|X+Y|^p\le\mathbb E|X|^p+\mathbb E|Y|^p$ for $1\le p\le2$ and independent centred $X,Y$ if one of them is symmetric, while a constant larger than $1$ is needed in general, see \cite{vBE,Pin}.
+\end{remark}
+\begin{remark}
+We searched for violations of \eqref{stam} by minimizing the logarithm of the quotient of the two sides with an evolution strategy, for $n\in\{4,5,6,8,10\}$, $p\in\{1.1,1.3,1.5,1.7,1.9\}$ and three ratios of the scales. Low quotients were recomputed with $400$ bits, since double precision produces false violations when roots cluster. No violation was found. In the runs that converged, the minimizing pairs were symmetric up to numerical error. So the worst cases found are covered by Theorem~\ref{A}. For $n\ge8$ few runs were completed. This is evidence, not a proof.
+\end{remark}
+
+\subsection*{Code} Directory \texttt{code/p-stam} (\texttt{skew.cjs}) and \texttt{code/hashemi}. The proofs do not depend on it.
+
+\subsection*{Use of AI tools} The results, the proofs, the programs and the text were produced with Claude (Anthropic) under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{vBE} B. von Bahr, C.-G. Esseen, \emph{Inequalities for the $r$th absolute moment of a sum of random variables, $1\le r\le2$}, Ann. Math. Statist. 36 (1965), 299--303.
+\bibitem{GVSS} J. Garza-Vargas, N. Srivastava, Z. Stier, \emph{Finite free information inequalities}, arXiv:2602.15822 (2026).
+\bibitem{H} B. Hashemi, \emph{Spectral structure in finite free information inequalities and $p$-Stam phase transitions}, arXiv:2604.11922v2 (2026).
+\bibitem{MSS} A. W. Marcus, D. A. Spielman, N. Srivastava, \emph{Finite free convolutions of polynomials}, Probab. Theory Related Fields 182 (2022), 807--848.
+\bibitem{Pin} I. Pinelis, \emph{Best possible bounds of the von Bahr--Esseen type}, arXiv:1008.5350.
+\bibitem{Sbt} T. Schubert, \emph{Quantitative stability, exact CLT asymptotics, and $\ell^p$-Stam inequalities in finite free information theory}, AI-assisted working draft, Zenodo, 20 November 2026, \href{https://doi.org/10.5281/zenodo.24406109}{doi:10.5281/zenodo.24406109}.
+\bibitem{Sch} S. Schubr, \emph{The finite free $\ell^p$ Stam inequality in degree three}, Zenodo, 25 December 2026, \href{https://doi.org/10.5281/zenodo.25627295}{doi:10.5281/zenodo.25627295}.
+\bibitem{SC} \emph{Hashemi's conjecture}, issue 205 of the repository \texttt{1337isnot1337/solved-conjectures}, comment of 21 November 2026, \url{https://github.com/1337isnot1337/solved-conjectures/issues/205}.
+\end{thebibliography}
+\end{document}

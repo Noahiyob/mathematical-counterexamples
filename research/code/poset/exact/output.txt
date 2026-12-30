@@ -1,0 +1,5 @@
+n=4: posets 16, pairs 1024, failing posets 0, failing pairs 0, 0.0s
+n=5: posets 63, pairs 64512, failing posets 0, failing pairs 0, 0.0s
+n=6: posets 318, pairs 10420224, failing posets 0, failing pairs 0, 0.3s
+n=7: posets 2045, pairs 4288675840, failing posets 80, failing pairs 223, 30.0s
+profile (extensions:failing graphs) 6:2 6:2 6:2 6:2 7:1 7:1 7:1 7:1 7:1 7:1 9:6 9:6 9:6 9:6 9:6 9:6 11:4 11:4 11:4 11:4 11:4 11:4 11:4 12:2 12:2 12:2 12:2 13:1 13:1 14:1 14:1 14:1 14:1 14:6 14:6 15:4 15:4 15:4 15:4 16:2 16:2 16:2 16:2 18:3 18:3 18:4 18:4 18:4 18:4 19:6 19:6 21:1 21:1 21:2 22:2 22:2 23:1 23:1 23:4 23:4 24:2 24:2 24:2 24:2 24:3 24:3 25:2 27:2 27:2 28:1 28:1 33:1 33:2 33:2 38:6 38:6 42:1 42:1 56:1 56:1

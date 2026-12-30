@@ -18,5 +18,7 @@ Project owner: Noah Iyob. Exact counterexamples, mathematical proofs and reprodu
 | [010 – Ordinary domination root −16](research/notes/poly16.md) | Additional integer root; prior work distinguished. |
 | [011 – Positive evaluations of connected zero-forcing polynomials](research/notes/tree-evaluations.md) | Density theorem; distinct from coefficient crossings. |
 | [012 – Eventual stabilization through fifteen leaves](research/notes/tree-stabilization.md) | Partial theorem, finite leaf range. |
+| [013 – Averages over linear extensions](research/notes/linear-extension-averages.md) | Counterexample to a conjecture of Schubr; computer-assisted minimality. |
+| [014 – Finite free ℓᵖ Stam inequality](research/notes/lp-stam-skew.md) | Partial result; the full conjecture of Hashemi remains open. |
 
-The nine latter notes are dated 29 December 2026 in the private research record and posted 30 December 2026. Their priority is provisional. Verification commands and certificates are linked in the notes. No known prior threshold theorem is presented as a discovery.
+Notes 004–012 are dated 29 December 2026 in the private research record and posted 30 December 2026. Notes 013 and 014 are dated 30 December 2026. The priority of notes 004–014 is provisional. Verification commands and certificates are linked in the notes. No known prior threshold theorem is presented as a discovery.

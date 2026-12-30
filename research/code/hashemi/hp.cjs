@@ -1,0 +1,10 @@
+// High-precision (400-bit fixed point) evaluation of J from two double root vectors.
+'use strict';const B=400n,ONE=1n<<B;const fx=x=>{if(x===0)return 0n;const e=Math.floor(Math.log2(Math.abs(x)));const m=BigInt(Math.round(x*2**(52-e)));const s=B-52n+BigInt(e);return s>=0n?m<<s:m>>-s};const mul=(a,b)=>(a*b)>>B,div=(a,b)=>(a<<B)/b;
+const num=v=>{const s=v<0n;if(s)v=-v;if(!v)return 0;const L=v.toString(2).length,k=Math.max(0,L-60);const r=Number(v>>BigInt(k))*2**(k-Number(B));return s?-r:r};
+const poly=r=>{let c=[ONE];for(const a of r){const d=Array(c.length+1).fill(0n);c.forEach((v,i)=>{d[i+1]+=v;d[i]-=mul(a,v)});c=d}return c};const fac=[1n];for(let i=1n;i<40n;i++)fac.push(fac.at(-1)*i);
+const conv=(p,q,n)=>{const r=Array(n+1).fill(0n);for(let i=0;i<=n;i++)for(let j=0;i+j<=n;j++)r[n-i-j]+=mul(p[n-i],q[n-j])*fac[n-i]*fac[n-j]/(fac[n]*fac[n-i-j]);return r};
+const ev=(p,x)=>{let v=0n;for(let i=p.length-1;i>=0;i--)v=mul(v,x)+p[i];return v};const der=p=>p.slice(1).map((c,i)=>c*BigInt(i+1));
+function roots(p){const n=p.length-1;if(n===1)return[-div(p[0],p[1])];const d=roots(der(p));let M=ONE;for(let i=0;i<n;i++){const t=div(p[i],p[n]);const a=(t<0n?-t:t)+ONE;if(a>M)M=a}const L=[-M,...d,M],R=[];const dp=der(p);for(let i=0;i<n;i++){let a=L[i],b=L[i+1];const fa=ev(p,a)>0n;let x=(a+b)>>1n;for(let k=0;k<900&&b-a>4n;k++){const f=ev(p,x);if((f>0n)===fa)a=x;else b=x;const g=ev(dp,x);let y=g?x-div(f,g):a;const w=x-y;if(y>a&&y<b&&k%3){x=y;if(w<4n&&w>-4n){a=x;break}}else x=(a+b)>>1n}R.push(x)}return R}
+const score=a=>a.map((x,i)=>num(a.reduce((s,y,j)=>i===j?s:s+div(ONE,x-y),0n)));const lnp=(v,p)=>Math.log(v.reduce((s,x)=>s+Math.abs(x)**p,0))/p;
+function J(al,be,p){const n=al.length,q=p/(p-1);const c=v=>{const w=v.map(fx),m=w.reduce((s,x)=>s+x,0n)/BigInt(n);return w.map(x=>x-m)};const a=c(al),b=c(be),g=roots(conv(poly(a),poly(b),n));const A=-q*lnp(score(a),p),Bb=-q*lnp(score(b),p),C=-q*lnp(score(g),p);const m=Math.max(A,Bb);return C-m-Math.log(Math.exp(A-m)+Math.exp(Bb-m))}
+module.exports={J,roots,conv,poly,score,fx,num};

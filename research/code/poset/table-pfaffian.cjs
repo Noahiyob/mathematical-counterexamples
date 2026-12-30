@@ -1,0 +1,5 @@
+// Third check of the table in papers/linear-extension-averages.tex: sums of squared Pfaffians, exact; discriminant and local-extremum check.
+const n=7,non=new Set(['02','06','23','45']),pf=(S,B)=>{if(!S.length)return 1;let s=0;for(let k=1;k<S.length;k++)s+=(k%2?1:-1)*B[S[0]][S[k]]*pf(S.filter((_,i)=>i&&i!==k),B);return s};
+const T={'0123456':[17,21,2],'0123465':[17,45,26],'0123546':[17,21,2],'0124356':[17,45,26],'0124365':[17,61,58],'0124635':[17,69,74]};const sum=[0,0,0];let ok=true;
+for(const o in T){const pos=[];[...o].forEach((v,i)=>pos[v]=i);const B=Array.from({length:n},(_,u)=>Array.from({length:n},(_,v)=>u===v||non.has(''+Math.min(u,v)+Math.max(u,v))?0:pos[u]<pos[v]?1:-1));const e=[0,0,0];for(let m=1;m<128;m++){const S=[...Array(7).keys()].filter(i=>m>>i&1);if(S.length%2===0)e[S.length/2-1]+=pf(S,B)**2}if(e.join()!==T[o].join())ok=false;e.forEach((x,i)=>sum[i]+=x)}
+const t=[2601*17161,-4*3*131**3,4*51**3*-94,18*3*51*131*94,-27*9*94*94];console.log('table ok',ok,'sums',sum.join(' '),'disc terms',t.join(' '),'=',t.reduce((a,b)=>a+b));
