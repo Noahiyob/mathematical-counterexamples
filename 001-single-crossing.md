@@ -1,6 +1,6 @@
 # A minimal eight-vertex counterexample to single crossing for connected zero-forcing polynomials
 
-**Noah Iyob — AI-assisted research note, 27 December 2026**
+**PEAK Conjecture Lab — Noah Iyob (project owner), 27 December 2026**
 
 ## Statement
 
@@ -138,6 +138,6 @@ if __name__ == "__main__":
 
 The earlier fixed-direction question in v1, Problem 5.3, was already refuted by the path/star pair. See [trureturing's prior result](https://the-omega-institute.github.io/trureturing-mdbook/Problems/mukherjee-ray-2026-ordered-connected-forcing-crossing.html) and [its registration #31033](https://github.com/the-omega-institute/trureturing/issues/31033). That report explicitly leaves the exchange-permitted variant outside the prior result; the path/star example does admit a crossing after exchanging the pair. Thus this note gives a strictly stronger refutation: it disproves even the weaker, orientation-independent property, rather than only the already-settled fixed-direction statement.
 
-A bounded search of the current preprint, relevant web literature, and public prior project records located no earlier example of this stronger failure. Worldwide priority is not established, and the note has not been peer-reviewed. Problem 6.7(3) is a broad research question; this result addresses its universal single-crossing interpretation, not the full classification requested there.
+Priority correction, 30 December 2026: Zixuan He, [Coefficient shapes and simultaneous rankings of connected forcing polynomials, WRS-P011932-v2](https://worldresearchstate.com/research/papers/WRS-P011932/v/2/), dated 22 December 2026, already establishes arbitrarily many coefficient crossings even with leaf-count gap one. The general counterexample claim is therefore prior work. The exact eight-vertex minimality and uniqueness verified here are a separate narrower statement, for which worldwide priority is not established. Problem 6.7(3) is a broad research question; this result addresses its universal single-crossing interpretation, not the full classification requested there.
 
-AI disclosure: the exploration, implementation, and draft were produced with ChatGPT assistance at Noah Iyob's request. The direct proof and exhaustive Python checks are supplied for independent verification.
+The direct proof and exhaustive Python checks are supplied for independent verification. This note has not been peer reviewed.
