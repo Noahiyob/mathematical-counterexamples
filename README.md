@@ -21,5 +21,6 @@ Project owner: Noah Iyob. Exact counterexamples, mathematical proofs and reprodu
 | [013 – Averages over linear extensions](research/notes/linear-extension-averages.md) | Counterexample to a conjecture of Schubr; computer-assisted minimality. |
 | [014 – Finite free ℓᵖ Stam inequality](research/notes/lp-stam-skew.md) | Partial result; the full conjecture of Hashemi remains open. |
 | [015 – The constant C₃ in a sharp permanent bound](research/notes/permanent-c3.md) | Exact C₃ for row-stochastic matrices (computer-assisted) and a lower bound for odd n; odd n ≥ 5 remains open. |
+| [016 – Speed-robust scheduling of sand](research/notes/speed-robust-sand.md) | Optimal factor for total completion time enclosed in (1.03425, 1.0343651], before [31/30, 28/27]; the lower bound (computer-assisted) extends the method of Buchem, Megow and Weber from 12 to 80 bags; the exact value remains open. |
 
 Notes 004–012 are dated 29 December 2026 in the private research record and posted 30 December 2026. Notes 013 and 014 are dated 30 December 2026. The priority of notes 004–014 is provisional. Verification commands and certificates are linked in the notes. No known prior threshold theorem is presented as a discovery.
